@@ -5,15 +5,13 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 465
-    password: khysecmodfjztqvf
-    username: afisfisabilillah21@gmail.com
+    password: ${EMAIL_PASSWORD}
+    username: ${EMAIL_USERNAME}
     protocol: smtp
     properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true
+      mail.smtp.starttls.enable: false
 
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
@@ -33,3 +31,12 @@ app:
     group:
       email-verification: ${KAFKA_GROUP_EMAIL_VERIFICATION:email-verification-group}
       email-ticket: ${KAFKA_GROUP_EMAIL_TICKET:email-ticket-group}
+  mail:
+    from: ${APP_MAIL_FROM:${spring.mail.username:}}
+    app-name: ${APP_MAIL_APP_NAME:Gogatherly}
+    support-email: ${APP_MAIL_SUPPORT_EMAIL:${spring.mail.username:}}
+    expiration-minutes: ${APP_MAIL_EXPIRATION_MINUTES:10}
+    subject:
+      verification: ${APP_MAIL_SUBJECT_VERIFICATION:Your Verification Code}
+    template:
+      verification: ${APP_MAIL_TEMPLATE_VERIFICATION:verification-code}
