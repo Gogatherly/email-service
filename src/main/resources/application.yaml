@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: email-service
+
+  mail:
+    host: smtp.gmail.com
+    port: 465
+    password: khysecmodfjztqvf
+    username: afisfisabilillah21@gmail.com
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+app:
+  kafka:
+    topic:
+      email-verification: ${KAFKA_TOPIC_EMAIL_VERIFICATION:email-verification}
+      email-ticket: ${KAFKA_TOPIC_EMAIL_TICKET:email-ticket}
+    group:
+      email-verification: ${KAFKA_GROUP_EMAIL_VERIFICATION:email-verification-group}
+      email-ticket: ${KAFKA_GROUP_EMAIL_TICKET:email-ticket-group}
