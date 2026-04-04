@@ -1,7 +1,7 @@
 FROM maven:amazoncorretto AS builder
 WORKDIR /build
 COPY . .
-RUN mvn run clean package
+RUN mvn clean package
 
 FROM eclipse-temurin:25-jre
 
@@ -19,7 +19,7 @@ ENV KAFKA_TOPIC_EMAIL_TICKET=email-ticket
 ENV KAFKA_GROUP_EMAIL_VERIFICATION=email-verification-group
 ENV KAFKA_GROUP_EMAIL_TICKET=email-ticket-group
 
-COPY --from=builder /app/target/*.jar app.jar
+COPY --from=builder /build/target/*.jar app.jar
 
 ENTRYPOINT ["java", "-jar"]
 CMD ["app.jar"]
