@@ -54,13 +54,13 @@ class EmailServiceImplTest {
         verify(mailSender).send(same(mimeMessage));
 
         assertEquals("Your Verification Code", mimeMessage.getSubject());
-        assertEquals("noreply@gogatherly.dev", ((Address) mimeMessage.getFrom()[0]).toString());
-        assertEquals("user@example.com", mimeMessage.getRecipients(Message.RecipientType.TO)[0].toString());
+        assertEquals("afisfisabilillah21@gmail.com", ((Address) mimeMessage.getFrom()[0]).toString());
+        assertEquals("gogatherky@gmail.com", mimeMessage.getRecipients(Message.RecipientType.TO)[0].toString());
 
         String content = mimeMessage.getContent().toString();
         assertTrue(content.contains("123456"));
         assertTrue(content.contains("Verification Code"));
-        assertTrue(content.contains("user@example.com"));
+        assertTrue(content.contains("gogatherky@gmail.com"));
     }
 
     private ClassLoaderTemplateResolver templateResolver() {
