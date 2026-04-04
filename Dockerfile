@@ -11,8 +11,8 @@ LABEL COMPANY="gogatherly"
 
 WORKDIR /app
 
-ENV EMAIL_PASSWORD=khysecmodfjztqvf
-ENV EMAIL_USERNAME=afisfisabilillah21@gmail.com
+ENV EMAIL_PASSWORD=dsad
+ENV EMAIL_USERNAME=example@gmail.com
 ENV KAFKA_BOOTSTRAP_SERVERS=localhost:9092
 ENV KAFKA_TOPIC_EMAIL_VERIFICATION=email-verification
 ENV KAFKA_TOPIC_EMAIL_TICKET=email-ticket
